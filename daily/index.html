@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efe9dc"><meta name="description" content="Your daily fortune, joke, reflection, and ten-minute timer."><title>Your Daily Three — Top Five Lists</title><link rel="stylesheet" href="../styles.css"><script type="module" src="../app.js"></script></head>
+<body class="daily-body">
+  <header class="site-header"><a class="brand" href="/" aria-label="Top Five Lists home"><span class="brand-mark">⑤</span><span>Top Five <i>Lists</i></span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/the-list/">The list</a><a class="account-link" href="/?account=1">Account</a></nav></header>
+  <main class="daily-main">
+    <div class="daily-page-top"><a class="return-link" href="/">← Home</a><p class="eyebrow">Your little daily pause</p><h1>Today’s <em>three.</em></h1><p class="daily-page-intro">A fortune, a smile, and one thought to spend a few quiet minutes with.</p></div>
+    <p id="daily-loading" class="daily-loading" role="status" aria-live="polite">Checking your sign-in…</p>
+    <section id="daily-content" class="daily-content hidden" aria-label="Your daily reflection">
+      <div class="daily-result-grid">
+        <article class="daily-result-card"><p class="eyebrow">Fortune cookie</p><p id="daily-fortune" class="daily-result-text"></p><span class="daily-ornament" aria-hidden="true">✳</span></article>
+        <article class="daily-result-card joke-result"><p class="eyebrow">Joke of the day</p><p id="daily-joke" class="daily-result-text"></p><span class="daily-ornament" aria-hidden="true">☺</span></article>
+      </div>
+      <article class="reflection-topic-card"><p class="eyebrow">A topic to reflect on</p><h2 id="daily-topic"></h2><p>Settle in comfortably. There is no right answer; just notice what comes to mind.</p></article>
+      <section class="daily-timer book-frame" aria-labelledby="timer-heading">
+        <div class="daily-timer-inner paper"><div class="timer-copy"><p class="eyebrow">Your ten-minute moment</p><h2 id="timer-heading">Take your <em>time.</em></h2><p>Stay with today’s thought for a little while. Pause or reset whenever you need.</p><div class="daily-timer-display" id="daily-timer" role="timer" aria-label="10 minutes remaining">10:00</div><div class="timer-controls"><button class="button-primary" id="daily-timer-start" type="button">Start</button><button class="button-secondary" id="daily-timer-pause" type="button" disabled>Pause</button><button class="button-secondary" id="daily-timer-reset" type="button">Reset</button></div><p class="timer-finished hidden" id="timer-finished" aria-live="polite">Your ten minutes are complete. Take one gentle breath before returning.</p></div><div class="timer-landscape" aria-hidden="true"><div class="reflection-sun"></div><div class="reflection-hill reflection-hill-back"></div><div class="reflection-hill reflection-hill-front"></div><span>slow down<br>and listen</span></div></div>
+      </section>
+      <div class="daily-next"><p id="daily-cooldown" aria-live="polite"></p><a class="text-link" href="/">Return Home <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© <span id="year"></span> Top Five Lists</span><span>Small lists. Room to wander.</span></footer>
+</body>
+</html>
