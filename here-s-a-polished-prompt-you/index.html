@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe9dc"><meta name="description" content="A small personal dashboard with time, birthdays, tasks, and emoji search.">
+  <title>Top Five Lists — your everyday page</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/" aria-label="Top Five Lists home"><span class="brand-mark">⑤</span><span>Top Five <i>Lists</i></span></a><nav aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/the-list/">The list</a><button class="nav-account" id="account-button" type="button">Sign in</button></nav></header>
+  <main id="home" class="home-layout dashboard-home">
+    <section class="dashboard-intro paper" aria-labelledby="welcome-title">
+      <p class="eyebrow">A useful page for every day</p>
+      <h1 id="welcome-title">So, you’ve read a blog—nice.<br>Here are a few useful things to<br><em>keep open every day.</em></h1>
+      <p>Your local time, your age, a list for today, and a little help finding the right emoji.</p>
+    </section>
+    <p class="dashboard-auth-note" id="dashboard-auth-note" aria-live="polite">Sign in once to use and save your personal widgets.</p>
+    <section class="dashboard-board" id="dashboard-board" aria-label="Personal dashboard widgets">
+      <article class="dashboard-panel paper" data-panel-id="clock" draggable="false" aria-labelledby="clock-title">
+        <header class="panel-header"><div><p class="eyebrow">Where you are, right now</p><h2 id="clock-title">Local time & daylight</h2></div><div class="panel-tools"><span class="panel-number">01</span><button class="panel-move" data-direction="up" data-needs-auth type="button" aria-label="Move Local time and daylight up">↑</button><button class="panel-move" data-direction="down" data-needs-auth type="button" aria-label="Move Local time and daylight down">↓</button><button class="panel-drag-handle" draggable="true" data-needs-auth type="button" aria-label="Drag to reorder Local time and daylight">⠿</button></div></header>
+        <div class="clock-readout"><time id="local-time">--:--:--</time><span id="local-date">Checking your local date…</span></div>
+        <div class="clock-facts"><div><span>Time left today</span><strong id="time-left-day">--:--:--</strong></div><div><span>Daylight</span><strong id="daylight-value">Add your location to see this</strong><button class="button-secondary dashboard-action" id="use-location" type="button" data-needs-auth>Use my location for daylight</button></div></div>
+        <p class="panel-hint" id="location-status">Your clock uses this device’s time zone. Daylight uses your location only after you allow access.</p>
+      </article>
+
+      <article class="dashboard-panel paper" data-panel-id="birthdays" draggable="false" aria-labelledby="birthday-title">
+        <header class="panel-header"><div><p class="eyebrow">A little perspective</p><h2 id="birthday-title">My age</h2></div><div class="panel-tools"><span class="panel-number">02</span><button class="panel-move" data-direction="up" data-needs-auth type="button" aria-label="Move My age up">↑</button><button class="panel-move" data-direction="down" data-needs-auth type="button" aria-label="Move My age down">↓</button><button class="panel-drag-handle" draggable="true" data-needs-auth type="button" aria-label="Drag to reorder My age">⠿</button></div></header>
+        <form class="dashboard-form" id="my-birthday-form" data-needs-auth novalidate>
+          <label for="my-birthday">Your date of birth</label><div class="inline-fields"><input id="my-birthday" type="date" required><button class="button-secondary" type="submit">Save</button></div>
+        </form>
+        <p id="my-age" class="age-result">Add your birthday to see your age here.</p>
+      </article>
+
+      <article class="dashboard-panel paper" data-panel-id="todo" draggable="false" aria-labelledby="todo-title">
+        <header class="panel-header"><div><p class="eyebrow">One step at a time</p><h2 id="todo-title">To-do list</h2></div><div class="panel-tools"><span class="panel-number">03</span><button class="panel-move" data-direction="up" data-needs-auth type="button" aria-label="Move To-do list up">↑</button><button class="panel-move" data-direction="down" data-needs-auth type="button" aria-label="Move To-do list down">↓</button><button class="panel-drag-handle" draggable="true" data-needs-auth type="button" aria-label="Drag to reorder To-do list">⠿</button></div></header>
+        <form class="dashboard-form todo-form" id="todo-form" data-needs-auth novalidate><label class="visually-hidden" for="todo-input">What would you like to do?</label><div class="inline-fields"><input id="todo-input" maxlength="140" placeholder="Add a task" required><button class="button-secondary" id="todo-submit" type="submit">Add</button></div><button class="text-button hidden" id="todo-cancel-edit" type="button">Cancel edit</button></form>
+        <ol class="todo-list" id="todo-list" aria-live="polite"></ol>
+        <p class="panel-hint" id="todo-empty">Your tasks will appear here, numbered and ready for the day.</p>
+      </article>
+
+      <article class="dashboard-panel paper" data-panel-id="emoji" draggable="false" aria-labelledby="emoji-title">
+        <header class="panel-header"><div><p class="eyebrow">A little expression</p><h2 id="emoji-title">Find an emoji</h2></div><div class="panel-tools"><span class="panel-number">04</span><button class="panel-move" data-direction="up" data-needs-auth type="button" aria-label="Move Find an emoji up">↑</button><button class="panel-move" data-direction="down" data-needs-auth type="button" aria-label="Move Find an emoji down">↓</button><button class="panel-drag-handle" draggable="true" data-needs-auth type="button" aria-label="Drag to reorder Find an emoji">⠿</button></div></header>
+        <form class="dashboard-form" id="emoji-form" data-needs-auth novalidate><label for="emoji-query">What are you trying to say?</label><div class="inline-fields"><input id="emoji-query" type="text" maxlength="120" placeholder="A sunny walk with a friend" required><button class="button-secondary" type="submit">Search</button></div></form>
+        <p class="emoji-result" id="emoji-result" role="status" aria-live="polite">Emoji suggestions will be available here later.</p>
+      </article>
+    </section>
+    <p class="reorder-hint">Reorder panels with the arrow buttons or drag a panel using its handle.</p>
+  </main>
+  <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-title">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close" value="close">×</button></form>
+    <div class="dialog-content"><p class="eyebrow">Your personal dashboard</p><h2 id="email-title">Sign in to continue.</h2><p class="dialog-intro">We’ll send a secure sign-in link to verify your email. Set a password after verification so you can return to your private dashboard.</p>
+      <form id="email-form" novalidate><label for="email-address">Email address</label><input id="email-address" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="button-primary" type="submit">Email me a sign-in link</button><button class="text-button" id="use-password-login" type="button">Already have a password? Sign in</button></form>
+      <form id="password-login-form" class="hidden" novalidate><h3>Sign in with your password</h3><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required><button class="button-primary" type="submit">Sign in</button><button class="text-button" id="forgot-password" type="button">Forgot password?</button><button class="text-button" id="use-email-link" type="button">Use an email link instead</button></form>
+      <form id="set-password-form" class="hidden" novalidate><h3>Set a password</h3><p class="form-hint">Your email is verified. Create a password to sign in next time.</p><label for="new-password">New password</label><input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required><label for="confirm-password">Confirm password</label><input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required><button class="button-primary" type="submit">Save password</button></form>
+      <div id="signed-in-panel" class="hidden"><p id="signed-in-as" class="form-hint"></p><button class="button-secondary" id="sign-out" type="button">Sign out</button></div>
+      <p id="email-status" class="email-status" role="status" aria-live="polite"></p><p class="privacy-note">Your password is managed by Firebase Authentication. The site never sees or stores it.</p>
+    </div>
+  </dialog>
+  <footer class="site-footer"><span>© <span id="year"></span> Top Five Lists</span><span>Small lists. Room to wander.</span></footer>
+</body>
+</html>
